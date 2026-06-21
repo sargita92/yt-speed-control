@@ -18,8 +18,8 @@ jobs:
 
       - name: Package extension
         run: |
-          zip yt-speed-control-${{ github.ref_name }}.zip \
-            manifest.json content.js popup.html popup.js
+          zip -r yt-speed-control-${{ github.ref_name }}.zip \
+            manifest.json content.js popup.html popup.js icons
 
       - name: Create GitHub release
         env:
