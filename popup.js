@@ -1,7 +1,7 @@
 // YouTube Speed Control — popup
 //
-// Lê/escreve a velocidade em chrome.storage.sync e avisa a aba ativa do
-// YouTube para aplicar imediatamente.
+// Reads/writes the speed in chrome.storage.sync and tells the active YouTube
+// tab to apply it immediately.
 
 const STORAGE_KEY = "playbackRate";
 const DEFAULT_RATE = 1.0;
@@ -13,22 +13,22 @@ const exact = document.getElementById("exact");
 const display = document.getElementById("display");
 const presetButtons = document.querySelectorAll(".presets button");
 
-// Garante um número válido dentro dos limites; retorna null se inválido.
+// Ensures a valid number within bounds; returns null if invalid.
 function clampRate(value) {
   const rate = Number(value);
   if (!Number.isFinite(rate)) return null;
   return Math.min(MAX_RATE, Math.max(MIN_RATE, rate));
 }
 
-// Atualiza todos os controles da UI para refletir a velocidade dada.
+// Updates all UI controls to reflect the given speed.
 function renderControls(rate) {
   display.textContent = rate.toFixed(2);
   exact.value = rate;
-  // O slider só vai até 4x; valores maiores ficam fixados no máximo dele.
+  // The slider only goes up to 4x; larger values are pinned to its max.
   slider.value = Math.min(Number(slider.max), rate);
 }
 
-// Salva a velocidade e manda aplicar na aba ativa.
+// Saves the speed and tells the active tab to apply it.
 function setRate(rate) {
   const clamped = clampRate(rate);
   if (clamped === null) return;
@@ -41,13 +41,13 @@ function setRate(rate) {
     chrome.tabs.sendMessage(
       tab.id,
       { type: "SET_RATE", rate: clamped },
-      // Ignora erro quando a aba ativa não é YouTube (sem content script).
+      // Ignore the error when the active tab isn't YouTube (no content script).
       () => void chrome.runtime.lastError
     );
   });
 }
 
-// Carrega o valor salvo ao abrir o popup.
+// Loads the saved value when the popup opens.
 chrome.storage.sync.get({ [STORAGE_KEY]: DEFAULT_RATE }, (result) => {
   renderControls(clampRate(result[STORAGE_KEY]) ?? DEFAULT_RATE);
 });

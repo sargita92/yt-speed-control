@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "YouTube Speed Control",
   "version": "1.0.0",
-  "description": "Controla a velocidade dos vídeos do YouTube: global, permanente e acima de 2x.",
+  "description": "Control YouTube video playback speed: global, persistent, and beyond 2x.",
   "permissions": ["storage"],
   "content_scripts": [
     {
