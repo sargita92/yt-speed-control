@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Speed Control</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        width: 260px;
+        margin: 0;
+        padding: 16px;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #0f0f0f;
+        color: #f1f1f1;
+      }
+      h1 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+      .current {
+        font-size: 32px;
+        font-weight: 700;
+        text-align: center;
+        margin: 4px 0 12px;
+        color: #ff0033;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #ff0033;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .row label {
+        font-size: 12px;
+        color: #aaa;
+      }
+      input[type="number"] {
+        flex: 1;
+        background: #222;
+        border: 1px solid #444;
+        color: #f1f1f1;
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+      .presets {
+        display: flex;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .presets button {
+        flex: 1;
+        background: #272727;
+        border: 1px solid #444;
+        color: #f1f1f1;
+        border-radius: 6px;
+        padding: 6px 0;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .presets button:hover {
+        background: #3a3a3a;
+      }
+      .hint {
+        font-size: 11px;
+        color: #888;
+        margin-top: 12px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Velocidade do YouTube</h1>
+    <div class="current"><span id="display">1.00</span>x</div>
+
+    <input
+      type="range"
+      id="slider"
+      min="0.25"
+      max="4"
+      step="0.25"
+      value="1"
+    />
+
+    <div class="presets">
+      <button data-rate="1">1x</button>
+      <button data-rate="1.5">1.5x</button>
+      <button data-rate="2">2x</button>
+    </div>
+
+    <div class="row">
+      <label for="exact">Valor exato</label>
+      <input
+        type="number"
+        id="exact"
+        min="0.1"
+        max="16"
+        step="0.05"
+        value="1"
+      />
+    </div>
+
+    <p class="hint">
+      Vale para todos os vídeos, sempre. Acima de ~4x o YouTube pode mutar o
+      áudio, mas o vídeo acelera.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
