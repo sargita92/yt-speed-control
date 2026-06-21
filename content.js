@@ -54,8 +54,13 @@ function observePlayer() {
 function init() {
   chrome.storage.sync.get({ [STORAGE_KEY]: DEFAULT_RATE }, (result) => {
     desiredRate = result[STORAGE_KEY];
+    // Anexa (se ainda não anexou) e SEMPRE reaplica. Numa aba nova o <video>
+    // pode aparecer antes desta leitura assíncrona terminar; nesse caso o
+    // vídeo já está "bound" com a velocidade padrão, então precisamos forçar
+    // a reaplicação aqui com o valor salvo já carregado.
     const video = document.querySelector("video");
     if (video) attachToVideo(video);
+    applyRate();
   });
 
   observePlayer();
